@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>すいかとめろんの、ちいさな直売所</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #fbf9f1;
+            --watermelon-red: #ff5a60;
+            --watermelon-green: #2b7a4b;
+            --watermelon-light-green: #eaf5ed;
+            --melon-yellow: #fcd875;
+            --text-color: #3e2723;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Kiwi Maru', serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ヘッダー */
+        header {
+            background-color: var(--watermelon-green);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            position: relative;
+            border-bottom: 8px dashed var(--watermelon-red);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* 商品セクション */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .item-card {
+            background: white;
+            border: 3px solid var(--text-color);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 5px 5px 0px var(--text-color);
+            transition: transform 0.2s;
+            position: relative;
+        }
+
+        .item-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0px var(--text-color);
+        }
+
+        .item-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--watermelon-red);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .item-badge.melon {
+            background: var(--melon-yellow);
+            color: var(--text-color);
+        }
+
+        .item-image-emoticon {
+            font-size: 5rem;
+            text-align: center;
+            padding: 2rem 0;
+            background: var(--watermelon-light-green);
+            border-bottom: 3px solid var(--text-color);
+        }
+        .item-image-emoticon.melon-bg {
+            background: #fff9e6;
+        }
+
+        .item-info {
+            padding: 1.5rem;
+        }
+
+        .item-info h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-price {
+            font-size: 1.3rem;
+            color: var(--watermelon-red);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        /* 楽しいボタン */
+        .fun-btn {
+            display: block;
+            width: 100%;
+            background: var(--watermelon-red);
+            color: white;
+            border: 2px solid var(--text-color);
+            padding: 0.8rem;
+            border-radius: 15px;
+            font-family: 'Kiwi Maru', serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--text-color);
+            transition: all 0.1s;
+            position: relative;
+        }
+        .fun-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0px 0 var(--text-color);
+        }
+        .fun-btn.melon-btn {
+            background: var(--melon-yellow);
+            color: var(--text-color);
+        }
+
+        /* 投票セクション */
+        .vote-section {
+            background: #ffffff;
+            border: 3px solid var(--text-color);
+            border-radius: 24px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 5px 5px 0px var(--text-color);
+            margin-bottom: 4rem;
+        }
+
+        .vote-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+        }
+
+        .vote-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .vote-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .vote-count {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .circle-btn {
+            width: 80px;
+            height: 80px;
+            font-size: 2rem;
+            border-radius: 50%;
+            border: 3px solid var(--text-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 0 var(--text-color);
+            transition: all 0.1s;
+        }
+        .circle-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 0px 0 var(--text-color);
+        }
+        .circle-btn.watermelon { background-color: var(--watermelon-red); }
+        .circle-btn.melon { background-color: var(--melon-yellow); }
+
+        /* コメントセクション */
+        .comment-section {
+            background: var(--watermelon-light-green);
+            border: 3px dashed var(--watermelon-green);
+            border-radius: 24px;
+            padding: 2rem;
+        }
+
+        .comment-section h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .comment-form {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .comment-form input, .comment-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--text-color);
+            border-radius: 12px;
+            font-family: 'Kiwi Maru', serif;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .comment-list {
+            display: grid;
+            gap: 1rem;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .comment-card {
+            background: white;
+            border: 2px solid var(--text-color);
+            border-radius: 16px;
+            padding: 1rem;
+            box-shadow: 3px 3px 0 var(--text-color);
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 0.3rem;
+        }
+
+        .comment-name {
+            font-weight: bold;
+            color: var(--watermelon-green);
+        }
+
+        .comment-text {
+            word-break: break-all;
+            white-space: pre-wrap;
+        }
+
+        /* 飛び出すオノマトペエフェクト用のスタイル */
+        .pop-effect {
+            position: fixed;
+            pointer-events: none;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--watermelon-red);
+            text-shadow: 2px 2px 0px #fff, -2px -2px 0px #fff, 2px -2px 0px #fff, -2px 2px 0px #fff, 3px 3px 0px var(--text-color);
+            z-index: 9999;
+            animation: popUp 0.8s ease-out forwards;
+        }
+
+        @keyframes popUp {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(-50%, -150%) scale(1.3); opacity: 0; }
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>すいかとめろんの、ちいさな直売所</h1>
+        <p>朝採りのみずみずしい幸せを、畑から直接お届けします 🍉 🍈</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="items-grid">
+            <div class="item-card">
+                <div class="item-badge">夏の王様</div>
+                <div class="item-image-emoticon">🍉</div>
+                <div class="item-info">
+                    <h2>しゃきしゃき大玉すいか</h2>
+                    <p class="item-price">1玉 ¥2,800</p>
+                    <button class="fun-btn watermelon-btn" onclick="playEffect(event, 'watermelon')">収穫をおねだりする！</button>
+                </div>
+            </div>
+
+            <div class="item-card">
+                <div class="item-badge melon">とろける甘さ</div>
+                <div class="item-image-emoticon melon-bg">🍈</div>
+                <div class="item-info">
+                    <h2>完熟あま〜いメロン</h2>
+                    <p class="item-price">1玉 ¥2,200</p>
+                    <button class="fun-btn melon-btn" onclick="playEffect(event, 'melon')">熟し具合をチェック！</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="vote-section">
+            <h3>みんなはどっちが気分の気分？（リアルタイム投票）</h3>
+            <div class="vote-buttons">
+                <div class="vote-box">
+                    <button class="circle-btn watermelon" id="btn-vote-suika">🍉</button>
+                    <span class="vote-count">すいか: <span id="count-suika">0</span>票</span>
+                </div>
+                <div class="vote-box">
+                    <button class="circle-btn melon" id="btn-vote-melon">🍈</button>
+                    <span class="vote-count">めろん: <span id="count-melon">0</span>票</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="comment-section">
+            <h3>農園へのひとこと伝言板 ✏️</h3>
+            
+            <form class="comment-form" id="comment-form">
+                <input type="text" id="input-name" placeholder="おなまえ（ニックネーム）" required maxlength="20">
+                <textarea id="input-text" placeholder="「おいしそう！」「また買いに来ます！」などなど、自由に書いてね" rows="3" required maxlength="200"></textarea>
+                <button type="submit" class="fun-btn">伝言をのこす</button>
+            </form>
+
+            <div class="comment-list" id="comment-list">
+                <p style="text-align: center; color: #666;">読み込み中...</p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 すいかとめろんの、ちいさな直売所 All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const watermelonWords = ['パカッ！', 'シャキッ！', 'みずみずしい！', '甘さ全開！', '夏到来！'];
+        const melonWords = ['とろける〜！', 'あま〜い！', '芳醇！', 'じゅわっ！', '贅沢！'];
+
+        function playEffect(event, type) {
+            const words = type === 'watermelon' ? watermelonWords : melonWords;
+            const randomWord = words[Math.floor(Math.random() * words.length)];
+            
+            const effect = document.createElement('div');
+            effect.className = 'pop-effect';
+            effect.textContent = randomWord;
+            
+            // 色の微調整
+            if(type === 'melon') {
+                effect.style.color = '#f5b000';
+            }
+            
+            effect.style.left = `${event.clientX}px`;
+            effect.style.top = `${event.clientY}px`;
+            
+            document.body.appendChild(effect);
+            
+            effect.addEventListener('animationend', () => {
+                effect.remove();
+            });
+        }
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { 
+            getFirestore, 
+            collection, 
+            addDoc, 
+            getDocs, 
+            doc,
+            updateDoc,
+            increment,
+            onSnapshot,
+            orderBy, 
+            serverTimestamp 
+        } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+        // -------------------------------------------------------------
+        // 【ここに自分のconfigを貼る】
+        // -------------------------------------------------------------
+       const firebaseConfig = {
+       apiKey: "AIzaSyAkpqsvpr42RfWuaww-UiosJo95xDmzObw",
+       authDomain: "sanchoku-a0893.firebaseapp.com",
+       projectId: "sanchoku-a0893",
+       storageBucket: "sanchoku-a0893.firebasestorage.app",
+       messagingSenderId: "1063510506811",
+       appId: "1:1063510506811:web:362bc864ba1219e8040b1e"
+       };
+
+
+        // Firebase初期化
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // --- 1. コメント機能の実装 ---
+        const commentForm = document.getElementById('comment-form');
+        const commentList = document.getElementById('comment-list');
+
+        // コメント一覧を取得して表示する関数
+        async function loadComments() {
+            try {
+                // 新しい順(desc)にデータを取得
+                const querySnapshot = await getDocs(collection(db, "comments"), orderBy("createdAt", "desc"));
+                commentList.innerHTML = ''; // 一旦クリア
+
+                if (querySnapshot.empty) {
+                    commentList.innerHTML = '<p style="text-align: center; color: #666;">まだ伝言はありません。最初のひとことをどうぞ！</p>';
+                    return;
+                }
+
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    
+                    // カードの生成
+                    const card = document.createElement('div');
+                    card.className = 'comment-card';
+
+                    const header = document.createElement('div');
+                    header.className = 'comment-header';
+
+                    const nameSpan = document.createElement('span');
+                    nameSpan.className = 'comment-name';
+                    nameSpan.textContent = data.name || '名無しさん'; // textContentで安全に出力
+
+                    const dateSpan = document.createElement('span');
+                    // タイムスタンプのフォーマット
+                    const date = data.createdAt ? data.createdAt.toDate() : new Date();
+                    dateSpan.textContent = date.toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+                    const textDiv = document.createElement('div');
+                    textDiv.className = 'comment-text';
+                    textDiv.textContent = data.text; // textContentで安全に出力
+
+                    // 組み立て
+                    header.appendChild(nameSpan);
+                    header.appendChild(dateSpan);
+                    card.appendChild(header);
+                    card.appendChild(textDiv);
+                    
+                    commentList.appendChild(card);
+                });
+            } catch (error) {
+                console.error("Error loading comments: ", error);
+                commentList.innerHTML = '<p style="text-align: center; color: red;">伝言の読み込みに失敗しました。</p>';
+            }
+        }
+
+        // コメント送信イベント
+        commentForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const nameInput = document.getElementById('input-name');
+            const textInput = document.getElementById('input-text');
+
+            try {
+                // addDocでFirestoreに保存
+                await addDoc(collection(db, "comments"), {
+                    name: nameInput.value,
+                    text: textInput.value,
+                    createdAt: serverTimestamp()
+                });
+
+                // フォームをリセットして再読み込み
+                textInput.value = '';
+                await loadComments();
+            } catch (error) {
+                console.error("Error adding document: ", error);
+                alert("送信に失敗しました。もう一度試してみてね！");
+            }
+        });
+
+
+        // --- 2. 面白機能：リアルタイム投票システムの実装 ---
+        const btnSuika = document.getElementById('btn-vote-suika');
+        const btnMelon = document.getElementById('btn-vote-melon');
+        const countSuika = document.getElementById('count-suika');
+        const countMelon = document.getElementById('count-melon');
+
+        // ドキュメントを参照（固定のドキュメント "current" を更新し合う形式）
+        const voteDocRef = doc(db, "votes", "current");
+
+        // リアルタイムで投票数を監視する（onSnapshot）
+        onSnapshot(voteDocRef, (docSnap) => {
+            if (docSnap.exists()) {
+                const data = docSnap.data();
+                countSuika.textContent = data.suika || 0;
+                countMelon.textContent = data.melon || 0;
+            } else {
+                // 初期データがない場合は0を表示
+                countSuika.textContent = 0;
+                countMelon.textContent = 0;
+            }
+        });
+
+        // 投票ボタンが押された時の処理（インクリメント）
+        async function castVote(type, event) {
+            // ここでも飛び出すエフェクトを流用
+            window.playEffect(event, type);
+
+            try {
+                // ボタンが押されたらFirestore上の数値を +1 する
+                await updateDoc(voteDocRef, {
+                    [type]: increment(1)
+                });
+            } catch (error) {
+                // 最初期など、ドキュメント自体が存在しないエラー時のフォールバック対策
+                // 本来は初期ドキュメントを作成しておくか、setDoc(..., {merge: true})を使うのが安全です
+                console.warn("投票ドキュメントの初期化が必要です。自動作成を試みます。");
+                const { setDoc } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
+                await setDoc(voteDocRef, { suika: type === 'suika' ? 1 : 0, melon: type === 'melon' ? 1 : 0 }, { merge: true });
+            }
+        }
+
+        btnSuika.addEventListener('click', (e) => castVote('suika', e));
+        btnMelon.addEventListener('click', (e) => castVote('melon', e));
+
+
+        // 画面を開いたときに最初にコメントを読み込む
+        loadComments();
+
+        // エフェクト関数をグローバル（window）に公開してHTML側から呼べるようにする
+        window.playEffect = playEffect;
+    </script>
+</body>
+</html>
